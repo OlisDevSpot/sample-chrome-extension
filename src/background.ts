@@ -4,10 +4,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // Do something with background privileges
   }
 
-  return true;
+  return undefined;
 });
 
 chrome.action.onClicked.addListener(tab => {
+  console.log("HI!!")
   chrome.scripting.executeScript({
     target: { tabId: tab.id! },
     func: () => {
